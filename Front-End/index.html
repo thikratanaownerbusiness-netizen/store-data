@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="km">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Detail Page</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+  <div class="product-container">
+    <div class="header-links">
+      <span>Welcome</span>
+      <button class="btn-signin" onclick="location.href = '../Back-End/login.html'">
+        Sign In
+      </button>
+      <button class="btn-auth outline">Register</button>
+    </div>
+
+    <div class="main-content">
+      <div class="thumbnail-list">
+        <img src="img/Orange.jpg" class="thumb active" onclick="changeImage(this)">
+        <img src="img/Deep Blue.jpg" class="thumb" onclick="changeImage(this)">
+        <img src="img/White.jpg" class="thumb" onclick="changeImage(this)">
+      </div>
+
+      <div class="main-image">
+        <img id="mainImg" src="img/Deep Blue.jpg" alt="Product">
+      </div>
+
+      <div class="product-details">
+        <p class="price" id="mainDisplayPrice">$1,099.00</p>
+        <p class="description" id="mainDisplayTitle">iPhone 16 Pro Max - Ultra Titanium Display with 5G...</p>
+      </div>
+    </div>
+  </div>
+  <script src="frontend-script.js"></script>
+</body>
+</html>

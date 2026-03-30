@@ -1,0 +1,185 @@
+/* --- ១. ការកំណត់ Font និងទម្រង់ទូទៅ --- */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f4f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.product-container {
+  background-color: #fff;
+  width: 900px;
+  padding: 30px;
+  border: 2px solid #7e74dc;
+  border-radius: 12px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* --- ២. ផ្នែកប៊ូតុង Sign In / Register (បង្រួមចូលគ្នា) --- */
+.header-links {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+/* បង្កើត Class រួមសម្រាប់ប៊ូតុងទាំងពីរ */
+.btn-auth,
+.btn-signin {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  background-color: #7e74dc;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* ស្ទីលប៊ូតុង Register (Outline) */
+.btn-auth.outline {
+  background-color: transparent;
+  border: 2px solid #7e74dc;
+  color: #7e74dc;
+}
+
+/* Hover Effect រួមគ្នា */
+.btn-auth:hover,
+.btn-signin:hover {
+  background-color: #5a52b5;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(126, 116, 220, 0.4);
+}
+
+.btn-auth.outline:hover {
+  background-color: #7e74dc;
+  color: white;
+}
+
+/* Click Animation រួមគ្នា */
+.btn-auth:active,
+.btn-signin:active {
+  transform: scale(0.92);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* --- ៣. ការរៀបប្លង់មេ (Flexbox) --- */
+.main-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.thumbnail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.thumbnail-list img {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.thumbnail-list img.active {
+  border: 2px solid #7e74dc;
+  /* ឱ្យវាឡើងដិតពណ៌ស្វាយ */
+  box-shadow: 0 0 8px rgba(126, 116, 220, 0.5);
+  transform: scale(1.05);
+}
+
+.thumbnail-list img:hover {
+  border-color: #7e74dc;
+  transform: scale(1.1);
+}
+
+.main-image {
+  flex: 1.2;
+  display: flex;
+  justify-content: center;
+}
+
+.main-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.image-fade {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.product-details {
+  flex: 1;
+}
+
+.price {
+  font-size: 45px;
+  font-weight: bold;
+  margin: 0 0 15px 0;
+  color: #222;
+}
+
+.description {
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 500;
+  color: #444;
+}
+
+/* --- ៤. Responsive & Animation --- */
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .product-container {
+    width: 90%;
+    margin: 20px;
+    padding: 20px;
+  }
+
+  .thumbnail-list {
+    flex-direction: row;
+    order: 2;
+  }
+
+  .price {
+    font-size: 32px;
+    text-align: center;
+  }
+
+  .description {
+    text-align: center;
+  }
+}
